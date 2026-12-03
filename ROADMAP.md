@@ -24,9 +24,6 @@ finish.
   Business Profile, Google Analytics (GA4 is already on the site), Bing
   Webmaster Tools and Bing Places; submit the sitemap and record a dated
   baseline. **Owner** to grant access or share reports.
-- **Seminar pricing.** The master plan includes a per-person seminar price
-  table. **Owner** to confirm whether it should be published on the Seminars
-  page.
 - **Breadcrumb structured data** for the remaining service pages (Women's
   Self-Defense, Private Lessons, Personal Training, Seminars).
 
@@ -41,6 +38,11 @@ finish.
 - **Newsletter signup** if the owner approves a provider.
 - **Core Web Vitals and image review** once PageSpeed Insights data is
   available for the live site.
+
+## Owner decisions
+- **December 3, 2026:** Seminar pricing stays "contact for pricing" on the
+  website. The master plan's per-person seminar table is for internal
+  reference only and is not published.
 
 ## Online Training Academy
 Tracked in its own repository (`Mrkblkny/Four-Pillars-Online-Training-`).
