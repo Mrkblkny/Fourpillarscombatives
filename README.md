@@ -4,6 +4,17 @@ Website: https://fourpillarscombatives.com
 Location: Pearl, Mississippi · Serving the Jackson Metro  
 Email: info@fourpillarscombatives.com · Phone: 601-213-7419
 
+## Project documentation
+
+- [AGENTS.md](AGENTS.md) — working rules for Claude and contributors (read first)
+- [ROADMAP.md](ROADMAP.md) — current priorities
+- [DEVELOPMENT_CHECKLIST.md](DEVELOPMENT_CHECKLIST.md) — verified status against the master plan
+- [SEO_STRATEGY.md](SEO_STRATEGY.md) — search baseline and priorities
+- [CHANGELOG.md](CHANGELOG.md) — notable changes
+- [docs/master-plan/](docs/master-plan/MASTER_INSTRUCTIONS.md) — the owner's master plan
+
+**Merging to `main` deploys the live site** when HTML, assets or Worker files change. Get owner approval first.
+
 ## Pages and hosting
 
 This repository contains a static website hosted on Cloudflare Workers (Static Assets) and maintained through GitHub. The homepage is `index.html`; additional pages include `training.html`, `programs.html`, `lessons.html`, `seminars.html`, `about.html`, and `contact.html`. Shared front-end assets are in `assets/`.
