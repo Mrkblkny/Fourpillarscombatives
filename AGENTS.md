@@ -29,8 +29,9 @@ a deploy and are excluded from the published site by `.assetsignore`.
   palette or visual identity. Major visual changes need owner approval.
 - Do not invent prices, credentials, reviews, testimonials, policies, search
   data or test results. Prices on the site must match the owner-approved list
-  in `README.md`. The seminar price table in the master plan is **not yet
-  approved for publication**.
+  in `README.md`. Seminars stay **"contact for pricing"** (owner
+  decision, December 3, 2026); do not publish the master plan's seminar price
+  table.
 - No expenses, paid services, advertising or pricing changes without approval.
 - Never commit secrets (Cloudflare, Formspree, Supabase, Stripe keys).
 - Don't send real contact-form submissions or charge real cards when testing.

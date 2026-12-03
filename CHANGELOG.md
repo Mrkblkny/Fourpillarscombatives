@@ -4,6 +4,9 @@ Notable changes to the Four Pillars Combatives main website. Dates are when the
 change was merged. Older history is in the git log.
 
 ## Unreleased
+- Recorded owner decision: seminar pricing stays "contact for pricing".
+
+## 2026-12-03 (#34)
 - Added structured data (WebPage and BreadcrumbList) to About, Contact, Group
   Classes, Pricing, Programs and Curriculum pages, so all 11 pages now have
   structured data. The site audit now parses every page's structured data.

@@ -37,8 +37,8 @@ Legend: ✅ verified · 🟡 partly done · ⬜ not started · 🔒 blocked on o
 ## Phase 4 — SEO
 - ✅ Sitemap and robots.txt list all public pages with canonical URLs.
 - ✅ Structured data on all 11 pages (added for the last six on December 3,
-  2026; parsed and checked by `tests/site-audit.mjs`). Rich Results Test
-  validation pending after release.
+  2026; parsed and checked by `tests/site-audit.mjs`). Released December 3,
+  2026 (#34); Rich Results Test validation still pending.
 - ⬜ Breadcrumb data on the four service pages that only have `Service` data.
 - 🔒 Google Search Console, Business Profile, Bing Webmaster Tools and Bing
   Places review.
@@ -47,7 +47,8 @@ Legend: ✅ verified · 🟡 partly done · ⬜ not started · 🔒 blocked on o
 ## Phase 7–8 — Content and recruitment
 - ⬜ Educational articles section.
 - ⬜ FAQ page.
-- 🔒 Seminar pricing publication decision.
+- ✅ Seminar pricing: owner decided December 3, 2026 to keep "contact for
+  pricing"; no seminar prices are published.
 
 ## Phase 9 — Release gate (every release)
 - Run `node tests/site-audit.mjs` and `node tests/assistant-audit.mjs`.
