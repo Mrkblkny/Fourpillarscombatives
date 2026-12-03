@@ -24,6 +24,13 @@ for (const name of pages) {
 
   assert.match(html,/(?:href="https:\/\/fourpillarscombatives\.com[^"]*"[^>]*rel="canonical"|rel="canonical"[^>]*href="https:\/\/fourpillarscombatives\.com[^"]*")/i,file+': missing canonical');
   assert.match(html, /<h1\b/i,file+': missing main heading');
+  const jsonLd=[...html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)];
+  assert.ok(jsonLd.length>0,file+': missing structured data');
+  for(const [,raw] of jsonLd){
+    const data=JSON.parse(raw);
+    assert.equal(data['@context'],'https://schema.org',file+': structured data must use schema.org');
+    for(const node of data['@graph']||[data]) if(node.url) assert.match(node.url,/^https:\/\/fourpillarscombatives\.com/,file+': structured data URL must be on the live domain');
+  }
   assert.match(html,/<a class="skip-link" href="#main">Skip to main content<\/a>/,
     file+': missing keyboard skip navigation');
   assert.match(html,/<main id="main">/i,file+': keyboard skip target missing');
