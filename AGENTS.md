@@ -26,9 +26,12 @@ a deploy and are excluded from the published site by `.assetsignore`.
 
 ## Non-negotiable rules
 - Keep the official logo unaltered. The owner requested a full redesign on
-  December 5, 2026; its design system is `assets/fpc-design.css` (black and
-  charcoal / cream, steel-silver text, olive accents, gold buttons, restrained
-  deep red, Barlow Condensed and Manrope). Use its tokens for every new style,
+  December 5, 2026; its design system is `assets/fpc-design.css`. Owner-approved
+  palette (Dec 5, 2026): near-black #0E0F10 / warm off-white #F6F3EC
+  backgrounds, steel-gray secondary text, muted gold buttons (#C9A44C dark,
+  #B8913A light) with black text, deep red #8E1B1B only for thin lines and
+  small labels, olive #5B6140 only for the mission banner. Fonts: Barlow
+  Condensed and Manrope. Use its tokens for every new style,
   support both themes, and keep the interface motion-free. Further major
   visual changes need owner approval.
 - Do not invent prices, credentials, reviews, testimonials, policies, search
