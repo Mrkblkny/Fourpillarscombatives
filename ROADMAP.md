@@ -9,6 +9,12 @@ Items marked **Owner** need a decision or access from the owner before work can
 finish.
 
 ## Now
+- **Full website and members area redesign** (owner request, Dec 5, 2026).
+  Phase 1 (design system, both themes, homepage, inner-page photo headers) is
+  on branch `claude/project-thread-myl3mt` awaiting the owner's sign-off on the
+  direction. Then: inner page layouts, then the Online Training Academy
+  (dashboard, library, lessons, community, admin) in its own repository.
+  Inventory and photo list: `docs/redesign/`.
 - **Structured data on every page.** Done in source for About, Contact, Group
   Classes, Pricing, Programs and Curriculum (WebPage + BreadcrumbList). Needs
   validation in Google's Rich Results Test after release.
@@ -35,6 +41,10 @@ finish.
 - **Testimonials** with written permission only.
 - **Privacy, terms and safety/liability pages** if the owner confirms they are
   needed; wording must come from or be approved by the owner.
+- **Taverton companion apps section** (Warrior Within, Performance Ready, a
+  skills app, Kitchen Pal). Not part of the 2026 redesign: the owner said on
+  Dec 5, 2026 the apps are not ready for the public. Add only when he says an
+  app is released, with his description and link.
 - **Newsletter signup** if the owner approves a provider.
 - **Core Web Vitals and image review** once PageSpeed Insights data is
   available for the live site.

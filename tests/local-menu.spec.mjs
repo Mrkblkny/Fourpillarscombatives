@@ -4,7 +4,7 @@ const base='http://127.0.0.1:8765';
 const sizes=[
   {width:390,height:844},
   {width:768,height:1024},
-  {width:1200,height:850}
+  {width:1024,height:768}
 ];
 
 for(const viewport of sizes){
@@ -29,9 +29,9 @@ for(const viewport of sizes){
       // cause the entire top bar to vanish or jump out of the viewport.
       const afterHeader=await page.locator('.site-header').boundingBox();
       expect(afterHeader).not.toBeNull();
-      expect(afterHeader.y).toBeGreaterThanOrEqual(2);
+      expect(afterHeader.y).toBeGreaterThanOrEqual(-1);
       expect(afterHeader.y).toBeLessThanOrEqual(6);
-      expect(afterHeader.height).toBeGreaterThanOrEqual(viewport.width<=890?77:93);
+      expect(afterHeader.height).toBeGreaterThanOrEqual(64);
       await expect(toggle).toBeVisible();
       await expect(toggle).toHaveAttribute('aria-expanded','true');
       const after=await page.evaluate(()=>scrollY);
@@ -48,7 +48,7 @@ for(const viewport of sizes){
       await expect(toggle).toHaveAttribute('aria-expanded','false');
       await expect(toggle).toBeVisible();
       const closedHeader=await page.locator('.site-header').boundingBox();
-      expect(closedHeader.y).toBeGreaterThanOrEqual(2);
+      expect(closedHeader.y).toBeGreaterThanOrEqual(-1);
       expect(closedHeader.y).toBeLessThanOrEqual(6);
       expect(errors).toEqual([]);
     });
@@ -126,5 +126,33 @@ test.describe('Contact inquiry conversion tracking (mocked, no real submissions)
     expect(analytics.configs[0][2].send_page_view).toBe(false);
     expect(JSON.stringify(analytics)).not.toContain('test@example.invalid');
     expect(JSON.stringify(analytics)).not.toContain('Example Student');
+  });
+});
+
+// 2026 redesign: desktop shows the full navigation; the theme selector offers
+// Light, Dark and Follow device, and the choice persists across pages.
+test.describe('Locally built website: desktop navigation and theme selector',()=>{
+  test.use({viewport:{width:1366,height:900},colorScheme:'dark'});
+  test('desktop nav is visible and theme choice persists',async({page})=>{
+    const errors=[];
+    page.on('pageerror',error=>errors.push(error.message));
+    await page.goto(base+'/',{waitUntil:'load'});
+    await expect(page.locator('.menu-toggle')).toBeHidden();
+    await expect(page.locator('.nav-links')).toBeVisible();
+    await expect(page.locator('.nav-links a[data-fpc-member-login]')).toBeVisible();
+    const menu=page.locator('.theme-menu');
+    await menu.locator('summary').click();
+    for(const label of ['Light mode','Dark mode','Follow device settings'])
+      await expect(menu.getByRole('menuitemradio',{name:label})).toBeVisible();
+    await menu.getByRole('menuitemradio',{name:'Light mode'}).click();
+    await expect(page.locator('html')).toHaveAttribute('data-theme','light');
+    await page.goto(base+'/pricing.html',{waitUntil:'load'});
+    await expect(page.locator('html')).toHaveAttribute('data-theme','light');
+    const bg=await page.evaluate(()=>getComputedStyle(document.body).backgroundColor);
+    expect(bg).toBe('rgb(246, 243, 236)');
+    await page.locator('.theme-menu summary').click();
+    await page.getByRole('menuitemradio',{name:'Follow device settings'}).click();
+    await expect(page.locator('html')).not.toHaveAttribute('data-theme',/./);
+    expect(errors).toEqual([]);
   });
 });

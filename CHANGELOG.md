@@ -4,6 +4,23 @@ Notable changes to the Four Pillars Combatives main website. Dates are when the
 change was merged. Older history is in the git log.
 
 ## Unreleased
+- **2026 redesign, phase 1 (branch `claude/project-thread-myl3mt`, not yet
+  approved or released).** New shared design system `assets/fpc-design.css`
+  replaces `styles.css`, `tactical.css`, `marketing.css`, `site-refresh.css`,
+  `facebook-header.css` and the inline page styles. Dark and light themes plus
+  a Light / Dark / Follow device selector (`assets/theme.js`, saved as
+  `fpc-theme` in localStorage). Homepage rebuilt to the owner's mockup:
+  photographic hero, mission band, four pillar photo cards, training options
+  with the class schedule card, community preview, five curriculum photo cards.
+  Photo headers on Group Classes, Women's Self-Defense, Private Lessons,
+  Personal Training and Curriculum. Owner-supplied photos optimized to WebP in
+  `assets/photos/`. Visitor assistant recolored to the new palette. No page,
+  URL, anchor, price, form, script hook or structured data was removed. See
+  `docs/redesign/`.
+- **Redesign phase 2 (same branch, not yet released).** Owner approved the
+  palette. Pricing, Contact and About heroes add an "at a glance" card using
+  only facts already on each page; Seminars and Programs get photo heroes;
+  internal links use →. Stylesheet version `20261205-inner`.
 - Recorded owner decision: seminar pricing stays "contact for pricing".
 
 ## 2026-12-03 (#34)
