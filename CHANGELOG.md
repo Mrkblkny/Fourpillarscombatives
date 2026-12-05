@@ -17,6 +17,10 @@ change was merged. Older history is in the git log.
   `assets/photos/`. Visitor assistant recolored to the new palette. No page,
   URL, anchor, price, form, script hook or structured data was removed. See
   `docs/redesign/`.
+- **Redesign phase 2 (same branch, not yet released).** Owner approved the
+  palette. Pricing, Contact and About heroes add an "at a glance" card using
+  only facts already on each page; Seminars and Programs get photo heroes;
+  internal links use →. Stylesheet version `20261205-inner`.
 - Recorded owner decision: seminar pricing stays "contact for pricing".
 
 ## 2026-12-03 (#34)

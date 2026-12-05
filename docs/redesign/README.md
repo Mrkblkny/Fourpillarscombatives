@@ -30,12 +30,17 @@ After release: revert the merge commit on `main` (`git revert -m 1 <merge>`),
 which redeploys the previous design through the normal deploy workflow. The
 old stylesheets come back with the revert.
 
-## Next phases
-1. Owner sign-off on the direction (homepage in both themes).
-2. Inner page layouts closer to the mockups (pricing cards, curriculum list,
-   seminar topics, contact layout), using more photos as they arrive.
-3. Online Training Academy repository: apply the same tokens and theme key to
-   the public sales page, dashboard, training library, lesson view, account,
-   community hub and admin, following the members-area mockup.
-4. Full verification, screenshots of every screen in both themes on phone and
-   desktop, and the before/after functionality report.
+## Phase 2 (owner approved the palette and direction on December 5, 2026)
+- Pricing, Contact and About heroes gain an "at a glance" card built only
+  from facts already on each page. Seminars and Programs get photo heroes.
+- Internal links use → instead of ↗ (↗ suggests leaving the site).
+- Online Training Academy: same tokens, theme key and selector (separate PR in
+  that repository).
+- [PRESERVATION_REPORT.md](PRESERVATION_REPORT.md): before/after
+  functionality report, test results, open items and rollback.
+
+## Still open
+- Optional Taverton companion apps section: waiting for the owner's app
+  names, status (released or coming soon), one-line descriptions and links.
+- Photos still needed (see the shot list): awareness, emergency medical,
+  seminar group, online training, instructor portrait.
