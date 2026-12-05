@@ -580,3 +580,23 @@ body{padding-top:calc(var(--header-h) + 4px)}
 }
 .curriculum-card .photo-slot.has-photo::after{background:linear-gradient(180deg,rgba(0,0,0,.78) 0%,rgba(0,0,0,.1) 75%)}
 @media (max-width:600px){.online-site-ribbon{font-size:.78rem}.online-site-ribbon>.shell{padding:8px 0}}
+
+/* Inner-page hero with an at-a-glance card (pricing, contact, about) */
+.has-hero-aside>.shell{display:grid;grid-template-columns:minmax(0,1fr) minmax(280px,380px);column-gap:clamp(32px,5vw,72px);align-items:start}
+.has-hero-aside>.shell>*{grid-column:1}
+.has-hero-aside>.shell>.hero-aside{grid-column:2;grid-row:1/span 12;align-self:center}
+.hero-aside{background:var(--surface);border:1px solid var(--line);border-top:3px solid var(--gold);border-radius:var(--radius-lg,10px);padding:24px 26px}
+.hero-aside-label{font-size:.72rem;font-weight:800;letter-spacing:.16em;text-transform:uppercase;color:var(--red-text)}
+.hero-aside h2{font-size:1.5rem;margin:6px 0 14px}
+.hero-aside h2::after{content:none}
+.glance-list{margin:0;display:grid;gap:0}
+.glance-list>div{display:flex;justify-content:space-between;gap:16px;padding:11px 0;border-top:1px solid var(--line)}
+.glance-list dt{color:var(--muted);font-weight:600}
+.glance-list dd{margin:0;color:var(--ink);font-weight:800;text-align:right;min-width:0;overflow-wrap:anywhere}
+.glance-list a{color:inherit}
+.glance-list dd a{color:var(--gold-text)}
+.hero-aside-note{font-size:.86rem!important;color:var(--muted);margin:12px 0 0}
+@media (max-width:900px){
+  .has-hero-aside>.shell{display:block}
+  .hero-aside{margin-top:26px}
+}
