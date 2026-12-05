@@ -4,6 +4,13 @@ Notable changes to the Four Pillars Combatives main website. Dates are when the
 change was merged. Older history is in the git log.
 
 ## Unreleased
+- **Group membership prices changed (owner, Dec 5, 2026):** 12-month $65/month,
+  6-month $75/month, month-to-month $85/month, with savings lines, the household
+  discount minimum ($65) and the visitor assistant updated to match.
+- Homepage: the member-dashboard illustration is replaced by a real training
+  photo; Awareness curriculum card has a photo; Emergency Medical shows a
+  drawn cross until a first-aid photo is supplied. Visitor assistant styles
+  and site.js get new cache versions so the new colors reach every browser.
 - **2026 redesign, phase 1 (branch `claude/project-thread-myl3mt`, not yet
   approved or released).** New shared design system `assets/fpc-design.css`
   replaces `styles.css`, `tactical.css`, `marketing.css`, `site-refresh.css`,

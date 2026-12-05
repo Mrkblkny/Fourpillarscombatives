@@ -16,8 +16,8 @@ export const assistantTopics=Object.freeze([
   },
   {
     id:'group-pricing',title:'Group membership and pricing',
-    keywords:['membership cost','monthly','group price','membership price','price for class','class cost','group membership','$75','contract'],
-    answer:'Group self-defense memberships start at $75 per month. The website explains available terms and what the membership covers. Private lessons, personal training and workshops are booked separately. Confirm current terms and space with us before enrolling.',
+    keywords:['membership cost','monthly','group price','membership price','price for class','class cost','group membership','$65','contract'],
+    answer:'Group self-defense memberships start at $65 per month. The website explains available terms and what the membership covers. Private lessons, personal training and workshops are booked separately. Confirm current terms and space with us before enrolling.',
     href:'/pricing',linkText:'See group membership details'
   },
   {

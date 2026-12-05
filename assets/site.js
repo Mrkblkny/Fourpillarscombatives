@@ -381,7 +381,7 @@
 (() => {
   if(location.pathname.startsWith('/online-training/'))return;
   const css=document.createElement('link');
-  css.rel='stylesheet';css.href='/assets/assistant.css?v=20261109-ux-audit';
+  css.rel='stylesheet';css.href='/assets/assistant.css?v=20261205-palette';
   document.head.appendChild(css);
   import('/assets/assistant.js?v=20261109-ux-audit')
     .then(module=>module.mountVisitorAssistant())
