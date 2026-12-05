@@ -12,7 +12,7 @@
     else delete root.dataset.theme;
     const dark = choice === 'dark' || (choice === 'system' && !matchMedia('(prefers-color-scheme: light)').matches);
     const meta = document.querySelector('meta[name="theme-color"]');
-    if (meta) meta.setAttribute('content', dark ? '#0c0c0b' : '#f5f0e4');
+    if (meta) meta.setAttribute('content', dark ? '#0e0f10' : '#f6f3ec');
     document.querySelectorAll('[data-theme-choice]').forEach(b =>
       b.setAttribute('aria-checked', String(b.dataset.themeChoice === choice)));
   };

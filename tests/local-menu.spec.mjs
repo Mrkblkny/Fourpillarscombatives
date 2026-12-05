@@ -149,7 +149,7 @@ test.describe('Locally built website: desktop navigation and theme selector',()=
     await page.goto(base+'/pricing.html',{waitUntil:'load'});
     await expect(page.locator('html')).toHaveAttribute('data-theme','light');
     const bg=await page.evaluate(()=>getComputedStyle(document.body).backgroundColor);
-    expect(bg).toBe('rgb(245, 240, 228)');
+    expect(bg).toBe('rgb(246, 243, 236)');
     await page.locator('.theme-menu summary').click();
     await page.getByRole('menuitemradio',{name:'Follow device settings'}).click();
     await expect(page.locator('html')).not.toHaveAttribute('data-theme',/./);

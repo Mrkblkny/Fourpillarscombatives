@@ -58,7 +58,7 @@ jobs:
           import assert from 'node:assert/strict';
           const base='https://fourpillarscombatives.com/';
           const checks=[
-            ['index.html',body=>body.includes('20261109-ux-audit')&&body.includes('Explore Online Training')&&body.includes('fpc-design.css?v=20261205-redesign')],
+            ['index.html',body=>body.includes('20261109-ux-audit')&&body.includes('Explore Online Training')&&body.includes('fpc-design.css?v=20261205-palette2')],
             ['assets/fpc-design.css',body=>body.includes('animation:none!important')&&body.includes('body.menu-open{overflow:visible}')],
             ['assets/theme.js',body=>body.includes('fpc-theme')&&body.includes('data-theme-choice')],
             ['assets/site.js',body=>body.includes('20261109-ux-audit')&&body.includes('setMenuOpen')],
