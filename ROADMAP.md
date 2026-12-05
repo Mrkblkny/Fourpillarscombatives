@@ -9,6 +9,12 @@ Items marked **Owner** need a decision or access from the owner before work can
 finish.
 
 ## Now
+- **Full website and members area redesign** (owner request, Dec 5, 2026).
+  Phase 1 (design system, both themes, homepage, inner-page photo headers) is
+  on branch `claude/project-thread-myl3mt` awaiting the owner's sign-off on the
+  direction. Then: inner page layouts, then the Online Training Academy
+  (dashboard, library, lessons, community, admin) in its own repository.
+  Inventory and photo list: `docs/redesign/`.
 - **Structured data on every page.** Done in source for About, Contact, Group
   Classes, Pricing, Programs and Curriculum (WebPage + BreadcrumbList). Needs
   validation in Google's Rich Results Test after release.

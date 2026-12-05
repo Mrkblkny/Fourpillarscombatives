@@ -223,7 +223,7 @@ test.describe('public assistant backend',()=>{
 for(const [label,viewport] of [
   ['phone after scroll',{width:390,height:844}],
   ['tablet after scroll',{width:768,height:1024}],
-  ['wide navigation after scroll',{width:1200,height:800}]
+  ['wide navigation after scroll',{width:1024,height:800}]
 ]){
   test.describe(label,()=>{
     test.use({viewport,colorScheme:'dark'});

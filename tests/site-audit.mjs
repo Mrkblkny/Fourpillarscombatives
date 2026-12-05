@@ -35,8 +35,11 @@ for (const name of pages) {
     file+': missing keyboard skip navigation');
   assert.match(html,/<main id="main">/i,file+': keyboard skip target missing');
   assert.match(html,/facebook-header-link/,file+': missing header Facebook icon');
-  assert.match(html,/href="\/assets\/tactical\.css\?v=20261110-clear-training-choices"/,
-    file+': the fixed-header and new readable layout must use a fresh asset URL');
+  assert.match(html,/href="\/assets\/fpc-design\.css\?v=20261205-redesign"/,
+    file+': every page must use the shared 2026 design system stylesheet');
+  assert.match(html,/src="\/assets\/theme\.js\?v=20261205-redesign"/,file+': theme selector script missing');
+  assert.match(html,/localStorage\.getItem\("fpc-theme"\)/,file+': saved theme must apply before first paint');
+  assert.doesNotMatch(html,/(styles|tactical|marketing|site-refresh|facebook-header)\.css/,file+': retired stylesheets must not load');
   assert.match(html,/class="nav-online" href="\/online-training\/"/,file+': online training must be visible in navigation');
   assert.match(html,/Online Training — Free Registration/,file+': online training must be available in footer');
   if(name!=='index')assert.match(html,/online-site-ribbon/,file+': online training announcement must be present');
@@ -172,7 +175,7 @@ assert.ok(read('index.html').includes('href="/online-training/"'), 'Homepage tra
 assert.match(read('index.html'), /href="\/online-training\/admin\/">Admin Login<\/a>/, 'Homepage footer must have one Admin Login');
 assert.match(js, /link\.textContent = 'Admin Login'/, 'Other pages must use the same footer Admin Login label');
 assert.ok(!js.includes("className = 'nav-admin-login'"), 'Admin Login must not be injected into the mobile navigation');
-assert.ok(!read('assets/styles.css').includes('.nav-links.open .nav-admin-login'),
+assert.ok(!read('assets/fpc-design.css').includes('nav-admin-login'),
   'Admin Login must not appear in the mobile navigation');
 for(const name of pages){
   const html=read(name+'.html');
@@ -203,7 +206,7 @@ assert.match(allPrices,/id="vipCurrentPrice"/,'VIP price should be shown from li
 assert.match(allPrices,/Events &amp; Seminars, Private Messaging, and Find Training Partners/,'Free pricing card should list all three Community benefits');
 assert.match(read('assets/site.js'),/updatePublicPrice\('foundingCurrentPrice'/,'Founding price should use the public config response');
 assert.match(read('assets/site.js'),/updatePublicPrice\('vipCurrentPrice'/,'VIP price should use the public config response');
-assert.match(read('assets/marketing.css'),/\.online-pricing-card \.btn/,'Pricing card buttons should have dedicated mobile-safe layout');
+assert.match(read('assets/fpc-design.css'),/\.online-pricing-card \.btn/,'Pricing card buttons should have dedicated mobile-safe layout');
 assert.match(allPrices,/\$25/,'Pricing must include published video lesson rate');
 assert.match(read('sitemap.xml'),/fourpillarscombatives\.com\/pricing/,'Sitemap must include pricing page');
 assert.match(homepage,/Programs, services &amp; training formats/,
@@ -290,14 +293,16 @@ assert.match(js,/toggle\.setAttribute\('aria-label',open\?'Close menu':'Open men
   'Mobile menu must update its accessible button label when opening or closing');
 assert.doesNotMatch(js,/document\.body\.classList\.toggle\('menu-open'/,
   'Opening navigation must never lock body overflow and break sticky navigation');
-// Keep the primary homepage logo proportional and comfortably sized on phones.
-assert.match(homepage,/body \.hero \.hero-emblem\s*\{[\s\S]*?width:min\(100%,340px\)/,
-  'Homepage hero logo should have a modest desktop maximum width');
-assert.match(homepage,/body \.hero \.hero-emblem\{width:clamp\(175px,48vw,235px\)\}/,
-  'Homepage logo must scale down on mobile without distortion');
-assert.match(homepage,/object-fit:contain;/,
-  'Homepage image must preserve the original logo proportions');
-const css=read('assets/styles.css');
+// 2026 redesign: photographic hero, mission band, four pillar cards and the
+// five core curriculum areas must stay on the homepage. The official logo is
+// shown unaltered (object-fit:contain) in the header.
+assert.match(homepage,/class="hero"[\s\S]*?data-photo-slot="hero"/,'Homepage needs the photographic hero');
+assert.match(homepage,/class="mission-band"[\s\S]*?Awareness[\s\S]*?Contact Management[\s\S]*?Respond[\s\S]*?Get Home Safe/,'Mission band must list all four mission steps');
+for(const pillar of ['Weapons','Grappling','Striking','Fitness'])
+  assert.match(homepage,new RegExp('class="pillar-card[^"]*"[^>]*>(?:<img[^>]*/>)?<span>'+pillar+'</span>'),pillar+' pillar card missing');
+assert.equal([...homepage.matchAll(/class="curriculum-card"/g)].length,5,'Homepage must show the five core curriculum areas');
+const css=read('assets/fpc-design.css');
+assert.match(css,/\.brand-emblem\{[^}]*object-fit:contain/,'The official logo must keep its proportions');
 assert.match(css,/body\.menu-open\{overflow:visible\}/,
   'Body overflow must remain stable when the mobile menu opens');
 assert.doesNotMatch(js,/IntersectionObserver/,
@@ -331,8 +336,7 @@ for(const label of ['Group Classes','Private Lessons','Host a Seminar','Online T
   assert.ok(homepage.includes('<h3>'+label+'</h3>'),label+' training option must be easy to find');
 for(const p of pages){
   const html=read(p+'.html');
-  assert.match(html,/styles\.css\?v=20261110-clear-training-choices/,p+': updated legible styles must not be cached indefinitely');
-  assert.match(html,/tactical\.css\?v=20261110-clear-training-choices/,p+': updated layout must not be cached indefinitely');
+  assert.match(html,/fpc-design\.css\?v=20261205-redesign/,p+': updated design system must not be cached indefinitely');
 }
 // Search indexing guards: keep the public sitemap aligned with canonical pages.
 // The members/admin APIs are intentionally excluded from search indexing.

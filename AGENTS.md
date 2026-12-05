@@ -25,8 +25,12 @@ owner's approval. Documentation-only changes (`*.md`, `docs/**`) do not trigger
 a deploy and are excluded from the published site by `.assetsignore`.
 
 ## Non-negotiable rules
-- Keep the current colors, logo, fonts and branding. Do not introduce a new
-  palette or visual identity. Major visual changes need owner approval.
+- Keep the official logo unaltered. The owner requested a full redesign on
+  December 5, 2026; its design system is `assets/fpc-design.css` (black and
+  charcoal / cream, steel-silver text, olive accents, gold buttons, restrained
+  deep red, Barlow Condensed and Manrope). Use its tokens for every new style,
+  support both themes, and keep the interface motion-free. Further major
+  visual changes need owner approval.
 - Do not invent prices, credentials, reviews, testimonials, policies, search
   data or test results. Prices on the site must match the owner-approved list
   in `README.md`. Seminars stay **"contact for pricing"** (owner
@@ -50,6 +54,12 @@ node --check assets/site.js assets/assistant.js assets/assistant-knowledge.js wo
 ```
 The browser audits (`tests/*.spec.mjs`) run in GitHub Actions; see
 `.github/workflows/`.
+
+## Themes
+Every page loads a tiny inline `<head>` script that applies the saved theme
+before paint, `assets/fpc-design.css`, and `assets/theme.js` (adds the
+selector to the header). Colors come only from CSS custom properties; check
+new work in both themes.
 
 ## Asset caching
 Stylesheets and scripts use `?v=` query strings. When you change a shared CSS or
