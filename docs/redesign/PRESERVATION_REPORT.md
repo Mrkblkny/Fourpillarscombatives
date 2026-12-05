@@ -63,8 +63,8 @@ light: `/mnt/project-files/redesign/screenshots/2026-12-05-rollout/` in the
 project files, with overview sheets one folder up.
 
 ## Open items
-- Taverton companion apps section: needs each app's status, description and
-  link from the owner before it is built, so nothing unreleased looks released.
+- Taverton companion apps section: left out because the apps are not ready
+  for the public (owner, Dec 5, 2026). Future item in ROADMAP.md.
 - Photos still needed: awareness, emergency medical, seminar group, online
   training and an instructor portrait (`PHOTO_SHOT_LIST.md`).
 - Proposed, not built: curriculum photo tiles in the Academy (waiting on the

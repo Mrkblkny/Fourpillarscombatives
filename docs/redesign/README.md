@@ -40,7 +40,7 @@ old stylesheets come back with the revert.
   functionality report, test results, open items and rollback.
 
 ## Still open
-- Optional Taverton companion apps section: waiting for the owner's app
-  names, status (released or coming soon), one-line descriptions and links.
+- Taverton companion apps section: left out (owner, Dec 5, 2026: the apps are
+  not ready for the public). Listed in ROADMAP.md as a future item.
 - Photos still needed (see the shot list): awareness, emergency medical,
   seminar group, online training, instructor portrait.

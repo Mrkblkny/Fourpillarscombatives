@@ -41,6 +41,10 @@ finish.
 - **Testimonials** with written permission only.
 - **Privacy, terms and safety/liability pages** if the owner confirms they are
   needed; wording must come from or be approved by the owner.
+- **Taverton companion apps section** (Warrior Within, Performance Ready, a
+  skills app, Kitchen Pal). Not part of the 2026 redesign: the owner said on
+  Dec 5, 2026 the apps are not ready for the public. Add only when he says an
+  app is released, with his description and link.
 - **Newsletter signup** if the owner approves a provider.
 - **Core Web Vitals and image review** once PageSpeed Insights data is
   available for the live site.
