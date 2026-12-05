@@ -35,9 +35,9 @@ for (const name of pages) {
     file+': missing keyboard skip navigation');
   assert.match(html,/<main id="main">/i,file+': keyboard skip target missing');
   assert.match(html,/facebook-header-link/,file+': missing header Facebook icon');
-  assert.match(html,/href="\/assets\/fpc-design\.css\?v=20261205-inner"/,
+  assert.match(html,/href="\/assets\/fpc-design\.css\?v=20261205-photo"/,
     file+': every page must use the shared 2026 design system stylesheet');
-  assert.match(html,/src="\/assets\/theme\.js\?v=20261205-inner"/,file+': theme selector script missing');
+  assert.match(html,/src="\/assets\/theme\.js\?v=20261205-photo"/,file+': theme selector script missing');
   assert.match(html,/localStorage\.getItem\("fpc-theme"\)/,file+': saved theme must apply before first paint');
   assert.doesNotMatch(html,/(styles|tactical|marketing|site-refresh|facebook-header)\.css/,file+': retired stylesheets must not load');
   assert.match(html,/class="nav-online" href="\/online-training\/"/,file+': online training must be visible in navigation');
@@ -336,7 +336,7 @@ for(const label of ['Group Classes','Private Lessons','Host a Seminar','Online T
   assert.ok(homepage.includes('<h3>'+label+'</h3>'),label+' training option must be easy to find');
 for(const p of pages){
   const html=read(p+'.html');
-  assert.match(html,/fpc-design\.css\?v=20261205-inner/,p+': updated design system must not be cached indefinitely');
+  assert.match(html,/fpc-design\.css\?v=20261205-photo/,p+': updated design system must not be cached indefinitely');
 }
 // Search indexing guards: keep the public sitemap aligned with canonical pages.
 // The members/admin APIs are intentionally excluded from search indexing.
@@ -375,7 +375,7 @@ assert.match(js,/window\.gtag\('event', 'generate_lead', \{\s*send_to: gaId, met
   'Track only confirmed website inquiry leads without personal data');
 assert.match(js,/document\.head\.appendChild\(script\)/,
   'Lazy load the analytics tag after a confirmed inquiry when needed');
-assert.match(contact,/assets\/site\.js\?v=20261111-ga4-leads/,
+assert.match(contact,/assets\/site\.js\?v=20261205-palette/,
   'Contact page must refresh the updated lead attribution script');
 
 console.log('PASS: '+pages.length+' pages, '+checked+' internal URLs/assets, fragments, metadata, Facebook icons, training link, and inquiry routing.');

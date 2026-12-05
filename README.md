@@ -24,9 +24,9 @@ The live Cloudflare setup supports extensionless routes, such as `/contact`, for
 ## Current training information
 
 - **Group classes:** Monday and Wednesday, **5:30–6:50 PM** (80 minutes), at a location confirmed before attendance.
-- **Group memberships:** 12-month $75/month; 6-month $85/month; month-to-month $95/month.
+- **Group memberships:** 12-month $65/month; 6-month $75/month; month-to-month $85/month (owner price change, December 5, 2026; previously $75/$85/$95).
 - **Drop-in class:** $30; **four-class pass:** $100, expires after 60 days.
-- **Additional household member discount:** Up to $10/month on qualifying group memberships, subject to a $75/month minimum.
+- **Additional household member discount:** Up to $10/month on qualifying group memberships, subject to a $65/month minimum.
 - **Private 1:1 lessons, 60 minutes:** $40 single; four lessons $150; eight $290; twelve $420 (as low as $35 per lesson).
 - **Semi-private two-person lessons, 60 minutes:** $65 single; four $250; eight $490; twelve $720 (total for both people).
 - **Small group, 60 minutes:** three people $90; four people $115 (total per session).
