@@ -4,6 +4,11 @@ Notable changes to the Four Pillars Combatives main website. Dates are when the
 change was merged. Older history is in the git log.
 
 ## Unreleased
+- **Maintenance, Dec 10, 2026:** verified the site after the Kitchen Pal GitHub
+  build link was removed from the shared Cloudflare account (no impact). The
+  live homepage audit now checks the redesigned community wording. One labelled
+  contact-form test was sent with the owner's approval. Report:
+  project files `audit/2026-12-10-kitchen-pal-disconnect-verification.md`.
 - **Group membership prices changed (owner, Dec 5, 2026):** 12-month $65/month,
   6-month $75/month, month-to-month $85/month, with savings lines, the household
   discount minimum ($65) and the visitor assistant updated to match.
