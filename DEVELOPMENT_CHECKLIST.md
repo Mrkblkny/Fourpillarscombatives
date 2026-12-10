@@ -3,7 +3,7 @@
 Status of the master plan's checklist
 ([`docs/master-plan/IMPLEMENTATION_CHECKLIST.md`](docs/master-plan/IMPLEMENTATION_CHECKLIST.md))
 for this repository. Mark an item done only with evidence. Last updated
-December 3, 2026.
+December 10, 2026. Open items: [`docs/MASTER_TASK_REGISTER.md`](docs/MASTER_TASK_REGISTER.md).
 
 Legend: ✅ verified · 🟡 partly done · ⬜ not started · 🔒 blocked on owner
 
@@ -31,7 +31,11 @@ Legend: ✅ verified · 🟡 partly done · ⬜ not started · 🔒 blocked on o
 ## Phase 3 — Website usability
 - ✅ Clear calls to action on the homepage: free intro lesson and online
   training.
-- 🔒 Authentic photos, class footage and seminar gallery (issue #25).
+- ✅ Redesign released December 5, 2026 (#36, #37): both themes, theme
+  selector, all 11 pages; deploy and live browser audit workflows passed.
+- 🟡 Photos: owner-supplied images on the homepage and photo headers;
+  Emergency Medical card still needs a photo. 🔒 Authentic photos, class
+  footage and seminar gallery (issue #25).
 - ⬜ Testimonials with permission.
 
 ## Phase 4 — SEO

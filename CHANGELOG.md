@@ -4,30 +4,37 @@ Notable changes to the Four Pillars Combatives main website. Dates are when the
 change was merged. Older history is in the git log.
 
 ## Unreleased
-- **Group membership prices changed (owner, Dec 5, 2026):** 12-month $65/month,
-  6-month $75/month, month-to-month $85/month, with savings lines, the household
-  discount minimum ($65) and the visitor assistant updated to match.
-- Homepage: the member-dashboard illustration is replaced by a real training
-  photo; Awareness curriculum card has a photo; Emergency Medical shows a
-  drawn cross until a first-aid photo is supplied. Visitor assistant styles
-  and site.js get new cache versions so the new colors reach every browser.
-- **2026 redesign, phase 1 (branch `claude/project-thread-myl3mt`, not yet
-  approved or released).** New shared design system `assets/fpc-design.css`
+- Documentation: retrospective audit of all work since December 5, 2026
+  (`docs/audit/2026-12-10-retrospective-audit.md`) and the durable
+  `docs/MASTER_TASK_REGISTER.md`. Stale "not yet released" notes corrected,
+  and the redesign inventory's business facts updated to the current prices.
+
+## 2026-12-05 (#36, #37; Academy repo #94)
+Released on the owner's "Go live" approval, December 5, 2026.
+- **Redesign (#36).** New shared design system `assets/fpc-design.css`
   replaces `styles.css`, `tactical.css`, `marketing.css`, `site-refresh.css`,
   `facebook-header.css` and the inline page styles. Dark and light themes plus
   a Light / Dark / Follow device selector (`assets/theme.js`, saved as
-  `fpc-theme` in localStorage). Homepage rebuilt to the owner's mockup:
-  photographic hero, mission band, four pillar photo cards, training options
-  with the class schedule card, community preview, five curriculum photo cards.
-  Photo headers on Group Classes, Women's Self-Defense, Private Lessons,
-  Personal Training and Curriculum. Owner-supplied photos optimized to WebP in
-  `assets/photos/`. Visitor assistant recolored to the new palette. No page,
-  URL, anchor, price, form, script hook or structured data was removed. See
-  `docs/redesign/`.
-- **Redesign phase 2 (same branch, not yet released).** Owner approved the
-  palette. Pricing, Contact and About heroes add an "at a glance" card using
-  only facts already on each page; Seminars and Programs get photo heroes;
-  internal links use →. Stylesheet version `20261205-inner`.
+  `fpc-theme` in localStorage, shared with `/online-training/`). Owner-approved
+  palette (black and steel, muted gold buttons, deep red only for thin lines
+  and small labels, olive only on the mission banner). Homepage rebuilt to the
+  owner's mockup: photographic hero, mission band, four pillar photo cards,
+  training options with the class schedule card, community preview, five
+  curriculum photo cards. Photo headers on Group Classes, Women's
+  Self-Defense, Private Lessons, Personal Training, Curriculum, Seminars and
+  Programs; "at a glance" cards on Pricing, Contact and About using only facts
+  already on each page. Free intro buttons read "Request Free Intro Lesson".
+  No page, URL, anchor, price, form, script hook or structured data was
+  removed. See `docs/redesign/`.
+- **Group membership prices changed (owner, #37):** 12-month $65/month,
+  6-month $75/month, month-to-month $85/month (previously $75/$85/$95), with
+  savings lines, the household discount minimum ($65, confirmed by the owner)
+  and the visitor assistant updated to match.
+- Homepage community preview uses a real training photo; Awareness curriculum
+  card has a photo; Emergency Medical shows a drawn cross until a first-aid
+  photo is supplied. Visitor assistant styles and site.js got new cache
+  versions so the new colors reach every browser.
+- Companion apps section left out; the owner said the apps are not public yet.
 - Recorded owner decision: seminar pricing stays "contact for pricing".
 
 ## 2026-12-03 (#34)

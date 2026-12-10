@@ -1,6 +1,6 @@
 # Roadmap — Four Pillars Combatives website
 
-Last reviewed: December 3, 2026. Based on the owner's master plan
+Last reviewed: December 10, 2026. Based on the owner's master plan
 ([`docs/master-plan/`](docs/master-plan/MASTER_INSTRUCTIONS.md)) and a review of
 this repository. Detailed status lives in
 [`DEVELOPMENT_CHECKLIST.md`](DEVELOPMENT_CHECKLIST.md).
@@ -9,12 +9,15 @@ Items marked **Owner** need a decision or access from the owner before work can
 finish.
 
 ## Now
+- **Master Task Register.** Every open request, decision and blocker since
+  December 5, 2026 is tracked in
+  [`docs/MASTER_TASK_REGISTER.md`](docs/MASTER_TASK_REGISTER.md). Read it
+  first when resuming work.
 - **Full website and members area redesign** (owner request, Dec 5, 2026).
-  Phase 1 (design system, both themes, homepage, inner-page photo headers) is
-  on branch `claude/project-thread-myl3mt` awaiting the owner's sign-off on the
-  direction. Then: inner page layouts, then the Online Training Academy
-  (dashboard, library, lessons, community, admin) in its own repository.
-  Inventory and photo list: `docs/redesign/`.
+  Released December 5, 2026 (#36, #37; Academy #94). Remaining: Emergency
+  Medical curriculum photo (**Owner** to supply), and bringing the Academy
+  dashboard, library and lesson viewer closer to the owner's members-area
+  mockup (in progress in the Academy repo).
 - **Structured data on every page.** Done in source for About, Contact, Group
   Classes, Pricing, Programs and Curriculum (WebPage + BreadcrumbList). Needs
   validation in Google's Rich Results Test after release.
@@ -50,6 +53,14 @@ finish.
   available for the live site.
 
 ## Owner decisions
+- **December 5, 2026:** Full redesign approved and released ("Go live").
+  Palette approved (see `AGENTS.md`). Group memberships $65 / $75 / $85 per
+  month, household minimum $65. Free intro buttons read "Request Free Intro
+  Lesson". Photos: owner's images plus stock for gaps; never describe them as
+  real students or the real gym. Companion apps stay off the site until
+  released.
+- **December 4, 2026:** Four Pillars stays on its current GitHub account and
+  Cloudflare account; Kitchen Pal's Worker moves out (Kitchen Pal project).
 - **December 3, 2026:** Seminar pricing stays "contact for pricing" on the
   website. The master plan's per-person seminar table is for internal
   reference only and is not published.
