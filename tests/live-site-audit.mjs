@@ -40,8 +40,10 @@ for(const path of pages){
     assert.match(text,/Empty-Hand Fighting in a Weapons Environment/);
     assert.ok(text.includes('id="online-member-community"'),
       'Live homepage is missing the newly published community overview');
-    assert.ok(text.includes('Free, admin-assigned Member, Founding, and VIP accounts') &&
-      text.includes('Your account shows only the community features enabled for your membership'),
+    // Wording updated for the Dec 2026 redesign (#36/#37): same membership-based access rules.
+    assert.ok(text.includes('Free registered students can view events, message members who opt in, and discover opted-in training partners by general area.') &&
+      text.includes('Paid members also have access to discussions and other Community activities.') &&
+      text.includes('Your signed-in account shows only the features available to you.'),
       'Live homepage must describe the current membership-based community access');
     assert.match(text,/Founding and VIP prices increase by tier; check current options/);
     assert.match(text,/Additional medical lessons and handouts will be published as they are ready/,
