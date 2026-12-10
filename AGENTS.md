@@ -45,6 +45,8 @@ a deploy and are excluded from the published site by `.assetsignore`.
 - Do not claim live verification when only local tests ran.
 
 ## Before you change anything
+0. After any interruption, read `docs/MASTER_TASK_REGISTER.md` first: it holds
+   every open request, owner decision and blocker. Update it with your work.
 1. Read the page(s) you are changing and the related tests.
 2. Run the checks below before and after your change.
 3. Keep changes small and reviewable. Work on a branch and open a pull request.

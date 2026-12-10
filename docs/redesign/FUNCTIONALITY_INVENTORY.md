@@ -79,9 +79,10 @@ existing after the redesign. `site-audit.mjs` checks them.
 | Skip link and `<main id="main">` | every page | |
 
 ### Business facts that must not change (from README.md)
-Group classes Mon and Wed 5:30–6:50 PM; memberships $75 / $85 / $95 per
-month; drop-in $30; four-class pass $100 (60 days); household discount up to
-$10/month ($75 minimum); private lessons $40/$150/$290/$420; semi-private
+Group classes Mon and Wed 5:30–6:50 PM; memberships $65 / $75 / $85 per
+month (owner price change, Dec 5, 2026; were $75 / $85 / $95); drop-in $30;
+four-class pass $100 (60 days); household discount up to $10/month ($65
+minimum); private lessons $40/$150/$290/$420; semi-private
 $65/$250/$490/$720; small group $90/$115; personal training $35/$140/$280/$420;
 live video $25; seminars contact for pricing; phone 601-213-7419; email
 info@fourpillarscombatives.com; Pearl, MS / Jackson Metro.
