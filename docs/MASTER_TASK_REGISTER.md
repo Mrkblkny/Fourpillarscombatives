@@ -18,10 +18,11 @@ can clear it) · **PROPOSED** (needs Mark's yes before work) · **DONE**
 (verified, with evidence).
 
 ## Resume point
-1. T-02/T-03: Academy PR on branch `claude/project-thread-cpe249` (section
-   photos and readable section tags). Waiting on Mark's review; do not merge.
-2. Docs PR on the main-site branch `claude/project-thread-cpe249`. Waiting on
-   Mark's review; do not merge.
+1. T-02/T-03: Academy PR #95 (section photos and readable section tags),
+   380/380 tests, build and local browser check passed. Waiting on Mark's OK
+   to merge (merge = production deploy).
+2. Docs PR #38 on the main site (this register and the audit). Docs only, no
+   deploy. Waiting on Mark's review.
 3. Everything else open is OWNER or PROPOSED below.
 
 ## Open items
@@ -29,8 +30,8 @@ can clear it) · **PROPOSED** (needs Mark's yes before work) · **DONE**
 | ID | Item | Source (date) | Status | Next action |
 |----|------|---------------|--------|-------------|
 | T-01 | Emergency Medical curriculum card needs a photo. Mark said "Put a picture there"; it shows a drawn cross because no supplied image fits. | Redesign thread (Dec 5) | OWNER | Mark uploads a wide shot of a tourniquet or CPR drill on a training partner; then swap it in (homepage + Academy). |
-| T-02 | Academy dashboard and library closer to the members-area mockup ("Members area guide" is the primary guide). Only the photo welcome card was built on Dec 5; the mockup's photo section tiles were not. | Redesign thread (Dec 5, coordinator relay 15:33 "use the mockup as the target for both") | IN PROGRESS | Section cover photos for Awareness, Empty-Hand, Weapons, Fitness in a draft Academy PR. |
-| T-03 | Bug found in audit: Academy library section tags ("SECTION 01" etc.) render muted text on gold, close to invisible. | Audit of Dec 5 screenshots (Dec 10) | IN PROGRESS | Fix in the same Academy PR. |
+| T-02 | Academy dashboard and library closer to the members-area mockup ("Members area guide" is the primary guide). Only the photo welcome card was built on Dec 5; the mockup's photo section tiles were not. | Redesign thread (Dec 5, coordinator relay 15:33 "use the mockup as the target for both") | OWNER | Built in Academy PR #95 (Dec 10). Needs Mark's OK to merge. |
+| T-03 | Bug found in audit: Academy library section tags ("SECTION 01" etc.) render muted text on gold, close to invisible. | Audit of Dec 5 screenshots (Dec 10) | OWNER | Fixed in Academy PR #95. Needs Mark's OK to merge. |
 | T-04 | Academy lesson viewer layout from the mockup (overview / key points / drills / notes tabs, resources sidebar, previous/next). New layout, not built. | Redesign brief §11 (Dec 5) | PROPOSED | Propose to Mark after T-02 is reviewed. Must not add new completion rules. |
 | T-05 | Mark to look at the live Academy on his phone and report anything off (we cannot see the signed-in Academy from here). | Redesign thread (Dec 5 15:17) | OWNER | No reply recorded. |
 | T-06 | Merge Academy PR #93 (signed-in QA per role, practice-purchase checklist). | Academy thread (Dec 3) | OWNER | Mark's OK to merge. |

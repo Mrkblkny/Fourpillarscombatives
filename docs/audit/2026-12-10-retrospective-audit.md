@@ -134,4 +134,8 @@ form test, search tools baseline. See T-06 to T-18.
 1. Created the Master Task Register (this repo, project files, project memory).
 2. Corrected stale docs: CHANGELOG release section, ROADMAP, development
    checklist, AGENTS resume rule, inventory prices.
-3. Resumed T-02 and T-03 in the Academy repo as a pull request (not merged).
+3. Resumed T-02 and T-03: Academy PR #95 adds the mockup's section photos,
+   fixes the photo scrim (it covered only the left 190 px), hides the logo
+   watermark over photos, keeps cover titles readable in light mode, and makes
+   the library section tags readable. 380/380 tests pass; build passes; local
+   browser check in phone dark, desktop light and desktop dark. Not merged.
