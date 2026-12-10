@@ -1,0 +1,45 @@
+name: Verify Cloudflare config (read-only, verification branch only)
+
+# Temporary read-only check after the Kitchen Pal Git disconnect (Dec 10 2026).
+# Only GET requests. Prints names/status only, never secret values.
+on:
+  push:
+    branches: [claude/project-thread-uj5v8q]
+
+permissions:
+  contents: read
+
+jobs:
+  cloudflare-readonly:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    env:
+      CF_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+      CF_ACCOUNT: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+    steps:
+      - name: Read-only Cloudflare API checks
+        run: |
+          node --input-type=module <<'NODE'
+          const t=process.env.CF_TOKEN, a=process.env.CF_ACCOUNT;
+          console.log('token present',!!t,'account id present',!!a,'account id suffix',a?a.slice(-6):'');
+          const api=async p=>{const r=await fetch('https://api.cloudflare.com/client/v4'+p,{headers:{authorization:'Bearer '+t}});
+            const j=await r.json().catch(()=>({}));return {status:r.status,ok:j.success,j,errors:(j.errors||[]).map(e=>e.code+' '+e.message)};};
+          const show=(label,r,f)=>{console.log('\n##',label,'HTTP',r.status,'success',r.ok,r.errors.join('; '));if(r.ok&&f)f(r.j.result);};
+          show('token verify',await api('/user/tokens/verify'),x=>console.log('token status',x.status));
+          show('workers',await api(`/accounts/${a}/workers/scripts`),x=>x.forEach(s=>console.log(s.id,'modified',s.modified_on)));
+          for(const w of ['fourpillarscombatives','fpc-online-training-router']){
+            show('deployments '+w,await api(`/accounts/${a}/workers/scripts/${w}/deployments`),x=>(x.deployments||[]).slice(0,2).forEach(d=>console.log(d.created_on,d.source,d.versions?.map(v=>v.percentage).join(','))));
+            show('settings/bindings '+w,await api(`/accounts/${a}/workers/scripts/${w}/settings`),x=>console.log('bindings',(x.bindings||[]).map(b=>b.type+':'+b.name).join(', ')));
+          }
+          show('pages projects',await api(`/accounts/${a}/pages/projects`),x=>x.forEach(p=>console.log(p.name,'| git',p.source?.type,p.source?.config?.owner+'/'+p.source?.config?.repo_name,'| prod branch',p.production_branch,'| deployments_enabled',p.source?.config?.deployments_enabled,'| prod deploys',p.source?.config?.production_deployments_enabled,'| domains',(p.domains||[]).join(' '),'| latest',p.latest_deployment?.created_on,p.latest_deployment?.environment,p.latest_deployment?.latest_stage?.status)));
+          show('pages fpc-student-portal env var NAMES (production)',await api(`/accounts/${a}/pages/projects/fpc-student-portal`),x=>console.log(Object.entries(x.deployment_configs?.production?.env_vars||{}).map(([k,v])=>k+'('+v.type+')').join(', ')));
+          show('zones',await api('/zones?name=fourpillarscombatives.com'),x=>x.forEach(z=>console.log(z.name,z.status,'paused',z.paused,'plan',z.plan?.name)));
+          const z=(await api('/zones?name=fourpillarscombatives.com')).j.result?.[0];
+          if(z){
+            show('dns',await api(`/zones/${z.id}/dns_records?per_page=100`),x=>x.forEach(d=>console.log(d.type,d.name,'proxied',d.proxied,d.type==='TXT'?'(txt)':d.content)));
+            show('ssl mode',await api(`/zones/${z.id}/settings/ssl`),x=>console.log('ssl',x.value));
+            show('worker routes',await api(`/zones/${z.id}/workers/routes`),x=>x.forEach(r=>console.log(r.pattern,'->',r.script)));
+            show('edge certs',await api(`/zones/${z.id}/ssl/certificate_packs?status=all`),x=>x.forEach(c=>console.log(c.type,c.status,(c.hosts||[]).join(' '),'expires',c.certificates?.[0]?.expires_on)));
+          }
+          show('worker custom domains',await api(`/accounts/${a}/workers/domains`),x=>x.forEach(d=>console.log(d.hostname,'->',d.service,d.environment)));
+          NODE
