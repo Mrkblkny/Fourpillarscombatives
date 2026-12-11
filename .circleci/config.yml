@@ -1,0 +1,50 @@
+# Taverton Software backup CI on CircleCI (company standard: ops repo standards/CI-CD-BACKUP-STANDARD.md).
+# GitHub Actions stays the primary CI. This is the ON-DEMAND backup and never runs by itself:
+#   - add the label "run-ci" to a pull request (CircleCI tests that PR's branch), or
+#   - press "Trigger Pipeline" in CircleCI and pick a branch.
+# Plain pushes make no workflow, so they use no credits. Do not add push, all-PR or schedule
+# triggers in CircleCI without Mark's approval.
+# Checks only: no deploys, no store uploads, no signing. Secrets, if a job ever needs one, live
+# only in THIS project's CircleCI environment variables (never in an org-wide context).
+version: 2.1
+
+
+workflows:
+  backup-checks:
+    # Runs for a "run-ci" label or a manual run; skips pushes and any other pull request event.
+    when:
+      not:
+        or:
+          - equal: [push, << pipeline.event.name >>]
+          - and:
+              - equal: [pull_request, << pipeline.event.name >>]
+              - not:
+                  equal: [labeled, << pipeline.event.action >>]
+    jobs:
+      - checks
+
+jobs:
+  checks:
+    docker:
+      - image: cimg/node:22.23
+    resource_class: small
+    steps:
+      - checkout
+      - run:
+          name: JavaScript syntax
+          command: |
+            node --check assets/site.js
+            node --check assets/assistant.js
+            node --check assets/assistant-knowledge.js
+            node --check worker/index.js
+      - run:
+          name: Audit all pages and links
+          command: node tests/site-audit.mjs
+      - run:
+          name: Visitor assistant, AI guardrails and public FAQs
+          command: node tests/assistant-audit.mjs
+      - run:
+          name: Cloudflare Worker bindings and bundled assets (dry run, no deployment)
+          environment:
+            WRANGLER_SEND_METRICS: 'false'
+          command: npx --yes wrangler@4.158.0 deploy --dry-run --outdir /tmp/fpc-worker-dryrun
